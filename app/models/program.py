@@ -19,6 +19,7 @@ class Program(Base):
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
     )
+    code: Mapped[str] = mapped_column(String(64), unique=True, index=True, nullable=False)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     description: Mapped[str] = mapped_column(Text, nullable=False, default="")
     age_min: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -39,4 +40,3 @@ class Program(Base):
     materials: Mapped[list["Material"]] = relationship(
         back_populates="program", cascade="all, delete-orphan"
     )
-    

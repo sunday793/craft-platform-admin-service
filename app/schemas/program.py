@@ -4,6 +4,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class ProgramCreate(BaseModel):
+    code: str = Field(min_length=1, max_length=64)
     title: str = Field(min_length=1, max_length=255)
     description: str = ""
     age_min: int = Field(ge=0, le=120)
@@ -26,6 +27,7 @@ class ProgramOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: uuid.UUID
+    code: str
     title: str
     description: str
     age_min: int
@@ -42,4 +44,3 @@ class ProgramOut(BaseModel):
 class PublishMissingFields(BaseModel):
     detail: str = "missing required fields"
     missing_fields: list[str]
-    

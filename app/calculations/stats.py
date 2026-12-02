@@ -12,11 +12,11 @@ class SessionRecord:
     """Minimal session representation required for aggregation.
 
     Attributes:
-        program_id: Identifier of the program the session belongs to.
+        program_code: Human-readable program identifier (e.g. ``prg_pine_9_11``).
         participants_count: Number of participants in the session.
     """
 
-    program_id: str
+    program_code: str
     participants_count: int
 
 
@@ -54,7 +54,7 @@ def top_programs(sessions: list[SessionRecord], limit: int = 5) -> list[dict]:
     The ordering is deterministic:
         1. sessions descending,
         2. participants descending,
-        3. program_id ascending.
+        3. program_code ascending.
 
     Args:
         sessions: Session records to aggregate.
@@ -62,10 +62,11 @@ def top_programs(sessions: list[SessionRecord], limit: int = 5) -> list[dict]:
 
     Returns:
         A list of dicts with keys ``program_id``, ``sessions``, ``participants``.
+        ``program_id`` holds the program code, matching the API example.
     """
     agg: dict[str, dict[str, int]] = {}
     for s in sessions:
-        item = agg.setdefault(s.program_id, {"sessions": 0, "participants": 0})
+        item = agg.setdefault(s.program_code, {"sessions": 0, "participants": 0})
         item["sessions"] += 1
         item["participants"] += s.participants_count
 
@@ -74,8 +75,12 @@ def top_programs(sessions: list[SessionRecord], limit: int = 5) -> list[dict]:
         key=lambda kv: (-kv[1]["sessions"], -kv[1]["participants"], kv[0]),
     )
     return [
-        {"program_id": pid, "sessions": v["sessions"], "participants": v["participants"]}
-        for pid, v in ordered[:limit]
+        {
+            "program_id": code,
+            "sessions": values["sessions"],
+            "participants": values["participants"],
+        }
+        for code, values in ordered[:limit]
     ]
 
 
