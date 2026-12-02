@@ -11,6 +11,7 @@ REQUIRED_FOR_PUBLISH = ("scenario", "safety_instructions", "description")
 
 def create_program(db: DBSession, data: ProgramCreate) -> Program:
     program = Program(
+        code=data.code,
         title=data.title,
         description=data.description,
         age_min=data.age_min,
